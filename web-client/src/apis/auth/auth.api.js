@@ -1,71 +1,55 @@
-import { axiosInstance } from ".."
-import { getExpenseById } from "../expense/expense.api"
+import { axiosInstance } from "..";
+import { apiEndpoints } from "../../utils/ApiEndpoints";
+import { asyncHandler } from "../../utils/asyncHandler";
 
 /**
  * Login user API call
- * @param {string} userId 
- * @param {string} password 
+ * @param {string} email
+ * @param {string} password
  */
-const login = async (userId, password)=>{
-    // Validate userId, password
-    let res = ""
-    try {
-        res = await axiosInstance.post("user/login", {
-            email: userId,
-            password
-        })
 
-    } catch (err) {
-        console.log(`rj_ login - err - ${err}`)
-    }
-    return res;
-}
+const login = asyncHandler(async (data) => {
+  console.log(`rj_ auth.api.js > login`);
+  // Validate userId, password
+  let res;
+  res = await axiosInstance.post(apiEndpoints.auth.login, {
+    email: data?.email,
+    password: data?.password,
+  });
+  return res;
+});
 
 /**
  * Register User API call
- * @param {string} fullName 
- * @param {string} email 
- * @param {string} userName 
- * @param {string} password 
- * @returns 
+ * @param {string} fullName
+ * @param {string} email
+ * @param {string} userName
+ * @param {string} password
+ * @returns
  */
-const registerUser = async (fullName, email, userName, password) => {
-    // validate fullName, email, userName, password
-    let res = ""
-    try {
-        res = await axiosInstance.post("user/register", {
-            fullName, email, userName, password
-        })
-    } catch (err) {
-        console.log(`rj_ registerUser - err - ${err}`)
-    }
-    return res;
-}
+const registerUser = asyncHandler(async (data) => {
+  // validate fullName, email, password
+  let res;
+  res = await axiosInstance.post(apiEndpoints.auth.signup, {
+    fullName: data?.fullName,
+    email: data?.email,
+    userName: data?.userName,
+    password: data?.password,
+  });
+  return res;
+});
 
-const checkTokenValidity = async () => {
-    let res = ""
-    try {
-        res = await axiosInstance.get("user/verifyToken")
-    } catch (err) {
-        console.log(`rj_ checkTokenValidity - err - ${err}`)
-    }
-    return res;
-}
+const logout = asyncHandler(async () => {
+  let res = "";
+  res = await axiosInstance.post(apiEndpoints.auth.logout);
+  return res;
+});
 
-const logout = async () => {
-    let res = ""
-    try {
-        res = await axiosInstance.post("user/logout")
-    } catch (err) {
-        console.log(`rj_ logout - err - ${err}`)
-        throw new Error(`rj_ auth.api.js > logout error - ${err}`);
-    }
-    return res;
-}
+const refreshAccessToken = asyncHandler(async () => {
+  let res = "";
+  res = axiosInstance.post(apiEndpoints.auth.refreshAccessToken);
 
-export {
-    login,
-    registerUser,
-    checkTokenValidity,
-    logout
-}
+  return res;
+})
+
+export { login, registerUser, logout };

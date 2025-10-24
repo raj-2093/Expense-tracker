@@ -1,49 +1,63 @@
 import mongoose, { Schema } from "mongoose";
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken"
+import { hashPassword, isPasswordCorrect } from "../utils/hashPassword.js";
+import jwt from "jsonwebtoken";
 
 const userSchema = new Schema(
   {
+    avatar: {
+      type: String,
+      trim: true,
+    },
+    fullname: {
+      type: String,
+      trim: true,
+      minLength: 3,
+      maxLength: 30,
+      required: true
+    },
     email: {
       type: String,
-      lowercase: true,
-      required: true,
-      unique: true,
       trim: true,
+      lowercase: true,
+      required: true
     },
     password: {
       type: String,
-      required: true,
-    },
-    fullName: {
-      type: String,
-      lowercase: true,
-      required: true,
       trim: true,
+      required: true
     },
-    userName: {
-      type: String,
-      lowercase: true,
-      required: true,
-      trim: true,
+    currency: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Currency",
     },
     refreshToken: {
       type: String,
     },
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true }
 );
 
-userSchema.pre("save", async function (next) {
+const currencySchema = new Schema({
+  currency: {
+    type: String,
+    lowercase: true,
+    trim: true,
+    default: "$",
+  },
+});
+
+userSchema.pre("save", async function () {
+  const password = this.password;
+  const saltRounds = 10;
+
   if (!this.isModified("password")) return next();
-  this.password = await bcrypt.hash(this.password, 10);
-  next();
+
+  this.password = await hashPassword(password, saltRounds);
 });
 
 userSchema.methods.isPasswordCorrect = async function (password) {
-  return await bcrypt.compare(password, this.password);
+  return await isPasswordCorrect(password, this.password);
 };
 
 userSchema.methods.generateAccessToken = function () {
@@ -51,7 +65,6 @@ userSchema.methods.generateAccessToken = function () {
     {
       _id: this._id,
       email: this.email,
-      username: this.username,
     },
     process.env.ACCESS_TOKEN_SECRET,
     {
@@ -73,3 +86,4 @@ userSchema.methods.generateRefreshToken = function () {
 };
 
 export const User = mongoose.model("User", userSchema);
+export const Currency = mongoose.model("Currency", currencySchema);

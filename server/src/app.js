@@ -1,9 +1,7 @@
 import express from "express";
 import cors from "cors";
 import userRouter from "./routes/user.route.js";
-import expenseRouter from "./routes/expense.route.js";
-import categoryRouter from "./routes/category.route.js"
-import { createExpenses, deleteAllExpenses, expenseMigration } from "./migrations/expense.migration.js";
+import transactionRouter from "./routes/transaction.route.js";
 import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
 
@@ -28,8 +26,7 @@ app.use(cookieParser());
 // Routes
 
 app.use("/api/v1/user", userRouter);
-app.use("/api/v1/expense", expenseRouter);
-app.use("/api/v1/category", categoryRouter);
+app.use("/api/v1/transactions", transactionRouter);
 
 // Routes
 

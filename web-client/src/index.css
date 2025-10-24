@@ -1,16 +1,15 @@
 @import "tailwindcss";
-@plugin "daisyui" {
-  themes: light --default, dark --prefersdark, coffee;
-}
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
 
-/* :root {
+:root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -18,48 +17,56 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+.btn-primary {
+  @apply bg-bg pt-2 pb-2 pl-5 pr-5 rounded-md border border-border-muted hover:cursor-pointer hover:border-border;
 }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+@theme {
+  --color-bg-dark: hsl(8 100% 2%);
+  --color-bg: hsl(20 100% 4%);
+  --color-bg-light: hsl(31 100% 6%);
+  --color-text: hsl(35 100% 87%);
+  --color-text-muted: hsl(36 58% 62%);
+  --color-highlight: hsl(42 100% 20%);
+  --color-border: hsl(39 100% 14%);
+  --color-border-muted: hsl(32 100% 10%);
+  --color-primary: hsl(37 71% 58%);
+  --color-secondary: hsl(214 100% 74%);
+  --color-danger: hsl(8 68% 66%);
+  --color-warning: hsl(52 59% 44%);
+  --color-success: hsl(152 45% 49%);
+  --color-info: hsl(217 80% 68%);
+
+  --color-gradient: linear-gradient(
+    0deg,
+    var(--color-bg) 95,
+    var(--color-bg-light)
+  );
+  --color-gradient-hover: linear-gradient(
+    0deg,
+    var(--color-bg),
+    var(--color-bg-light)
+  );
+  --color-highlight: hsl(0 0% 60%);
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+@custom-variant dark (&:where(.dark, .dark *));
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+@media only screen and (max-width: 1280px) {
+  html, body, #root {
+    min-height: 100%;
+    min-width: 100%;
+    width: unset;
+    height: unset;
+  } 
 }
 
-@media (prefers-color-scheme: light) {
+/* @media (prefers-color-scheme: light) {
   :root {
     color: #213547;
     background-color: #ffffff;

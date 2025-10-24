@@ -1,28 +1,46 @@
-import React from 'react'
-import { Route, Routes } from 'react-router-dom'
-import Home from '../pages/home/Home'
-import Login from '../pages/login/Login'
-import ExpenseLog from '../pages/expenseLog/ExpenseLog'
-import { useAuth } from '../context/auth/AuthProvider'
-import Loader from '../components/loader/Loader'
-import Signup from '../pages/signup/Signup'
-import UserSettings from '../pages/settings/UserSettings'
+import { Route, Routes, useNavigate } from "react-router-dom";
+// import { useAuth } from "../context/auth/AuthProvider";
+import Login from "../pages/auth/Login";
+import Signup from "../pages/auth/Signup";
+import DashboardHome from "../pages/dashboard/DashboardHome";
+import Expenses from "../pages/dashboard/Expenses";
+import DashboardLayout from "../layouts/DashboardLayout";
+// import Loader from "../components/loader/Loader";
 
 export default function WebRoutes() {
-  const {
-    isUserLoggedIn
-  } = useAuth()
+  // const { isUserLoggedIn } = useAuth();
 
   return (
     <Routes>
+
       {/* Protected Routes */}
-        <Route path='/' element={<Loader><Home/></Loader>}></Route>
-        <Route path='/expense-log' element={<Loader><ExpenseLog/></Loader>}></Route>
-        <Route path='/account' element={<Loader><UserSettings/></Loader>}></Route>
+
+      <Route
+        path="/login"
+        element={
+          // <Loader>
+            <Login />
+          // </Loader>
+        }
+      ></Route>
+      <Route
+        path="/signup"
+        element={
+          // <Loader>
+            <Signup />
+          // </Loader>
+        }
+      ></Route>
+
+      <Route
+        path="/dashboard"
+        element={<DashboardLayout/>}
+      >
+        <Route index element={<DashboardHome/>}></Route>
+        <Route path="expenses" element={<Expenses/>}></Route>
+      </Route>
 
       {/* Public Routes */}
-        <Route path='/login' element={<Loader><Login/></Loader>}></Route>
-        <Route path='/signup' element={<Loader><Signup/></Loader>}></Route>
     </Routes>
-  )
+  );
 }

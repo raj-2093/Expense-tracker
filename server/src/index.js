@@ -1,7 +1,6 @@
 import { app } from "./app.js";
 import connectDB from "./db/index.js";
 import dotenv from "dotenv";
-import { createExpenses, deleteAllExpenses } from "./migrations/expense.migration.js";
 
 dotenv.config({
   path: ".env",
